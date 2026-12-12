@@ -1,0 +1,21 @@
+/* Subtle Motion & Accessibility Safeguards */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .celebration-slide,
+  .slide-media-img,
+  .venue-card,
+  .btn-primary,
+  .btn-secondary,
+  .btn-wedding,
+  .btn-wedding-outline,
+  .btn-ivory-solid,
+  .btn-ivory-outline,
+  .carousel-arrow-btn,
+  .carousel-dot {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,2453 @@
+:root {
+  /* Master Botanical & Royal Colour System */
+  --color-ivory: #f4efe5;
+  --color-ivory-soft: #f9f6ef;
+  --color-parchment: #ebe3d3;
+  --color-forest: #263b36;
+  --color-forest-deep: #1d2e2a;
+  --color-navy: #29354f;
+  --color-navy-deep: #202a40;
+  --color-rose: #b98282;
+  --color-sage: #a4aa91;
+  --color-taupe: #a99a88;
+  --color-brass: #b99b70;
+  --color-terracotta: #a9735d;
+  --color-olive: #7e8569;
+
+  /* Text Tokens */
+  --color-text: #34332f;
+  --color-text-secondary: #77736a;
+  --color-text-light: #f4efe5;
+  --color-text-light-muted: #d9d2c5;
+
+  /* Typography */
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Consistent Editorial Radii & Subtle Shadows */
+  --radius-btn: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 14px 38px rgba(38, 59, 54, 0.08);
+  --shadow-deep: 0 20px 50px rgba(29, 46, 42, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.site-shell {
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Unified Editorial Colour Grading for All Artwork */
+.graded-artwork {
+  filter: saturate(0.82) contrast(0.97) brightness(0.99);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Subtle Scroll Progress Indicator */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-brass);
+  transform-origin: 0% 50%;
+  z-index: 95;
+  pointer-events: none;
+}
+
+/* Containers */
+.container {
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.75rem);
+}
+
+.container-narrow {
+  width: min(840px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.section-pad {
+  padding-block: clamp(4rem, 8vw, 6.75rem);
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Editorial Typography */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-taupe);
+  margin: 0;
+}
+
+.eyebrow--brass {
+  color: var(--color-brass);
+}
+
+.heading-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.names-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.16;
+  margin: 0;
+}
+
+.brass-rule {
+  width: 56px;
+  height: 1px;
+  margin: 1.2rem auto;
+  background-color: var(--color-brass);
+  opacity: 0.7;
+}
+
+.section-heading-block {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.section-title {
+  font-size: clamp(2.15rem, 5vw, 3.35rem);
+  color: var(--color-forest);
+  margin-top: 0.45rem;
+}
+
+.section-subtitle {
+  font-size: clamp(0.92rem, 2vw, 1rem);
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   BUTTON SYSTEM (TAILORED EDITORIAL)
+   ============================================ */
+.btn-primary,
+.btn-secondary,
+.btn-wedding,
+.btn-wedding-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.78rem 1.75rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* Deep Forest fill, Warm Ivory text */
+.btn-primary {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-forest);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-forest-deep);
+  border-color: var(--color-forest-deep);
+}
+
+/* Transparent / Ivory with subtle Deep Forest border */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-forest);
+  border: 1px solid rgba(38, 59, 54, 0.38);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  background-color: rgba(38, 59, 54, 0.06);
+  border-color: var(--color-forest);
+}
+
+/* Wedding section primary: Warm Ivory fill, Midnight Navy text */
+.btn-wedding {
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+  border: 1px solid var(--color-ivory);
+}
+
+.btn-wedding:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-ivory-soft);
+}
+
+/* Wedding section secondary: Transparent with subtle Warm Ivory border */
+.btn-wedding-outline {
+  background-color: transparent;
+  color: var(--color-ivory);
+  border: 1px solid rgba(244, 239, 229, 0.45);
+}
+
+.btn-wedding-outline:hover {
+  transform: translateY(-1px);
+  background-color: rgba(244, 239, 229, 0.08);
+  border-color: var(--color-ivory);
+}
+
+/* Contact on dark forest buttons */
+.btn-ivory-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.78rem 1.55rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+  border: 1px solid var(--color-ivory);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-ivory-solid:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-parchment);
+}
+
+.btn-ivory-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.78rem 1.55rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background-color: transparent;
+  color: var(--color-ivory);
+  border: 1px solid rgba(244, 239, 229, 0.42);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-ivory-outline:hover {
+  transform: translateY(-1px);
+  background-color: rgba(244, 239, 229, 0.08);
+  border-color: var(--color-ivory);
+}
+
+/* ============================================
+   FLOATING NAVIGATION
+   ============================================ */
+.navbar-wrap {
+  position: fixed;
+  top: 0.85rem;
+  left: 0;
+  right: 0;
+  z-index: 75;
+  display: flex;
+  justify-content: center;
+  padding-inline: 0.9rem;
+  pointer-events: none;
+}
+
+.navbar-pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.5rem 0.8rem 0.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(244, 239, 229, 0.94);
+  border: 1px solid rgba(169, 154, 136, 0.35);
+  box-shadow: 0 10px 28px rgba(38, 59, 54, 0.08);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar-pill--navy {
+  background: rgba(41, 53, 79, 0.95);
+  border-color: rgba(185, 155, 112, 0.35);
+  color: var(--color-text-light);
+}
+
+.navbar-brand {
+  font-family: var(--font-script);
+  font-size: 1.38rem;
+  line-height: 1;
+  color: var(--color-forest);
+  white-space: nowrap;
+}
+
+.navbar-pill--navy .navbar-brand {
+  color: var(--color-ivory);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-link:hover,
+.navbar-link--active {
+  color: var(--color-forest);
+  background: rgba(38, 59, 54, 0.08);
+}
+
+.navbar-pill--navy .navbar-link {
+  color: var(--color-text-light-muted);
+}
+
+.navbar-pill--navy .navbar-link:hover,
+.navbar-pill--navy .navbar-link--active {
+  color: var(--color-ivory);
+  background: rgba(244, 239, 229, 0.12);
+}
+
+.navbar-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(169, 154, 136, 0.42);
+  background: transparent;
+  color: inherit;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: var(--color-forest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  padding: 2rem;
+  color: var(--color-ivory);
+}
+
+.mobile-drawer-link {
+  font-family: var(--font-editorial);
+  font-size: 1.9rem;
+  color: var(--color-ivory);
+  padding: 0.35rem 1.25rem;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 65;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(185, 155, 112, 0.55);
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(29, 46, 42, 0.22);
+}
+
+/* ============================================
+   SECTION 01 — OPENING REVEAL
+   ============================================ */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--color-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.85rem, 3vw, 2rem);
+}
+
+.opening-card {
+  position: relative;
+  width: min(620px, 100%);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(169, 154, 136, 0.42);
+  box-shadow: var(--shadow-card);
+  background: var(--color-ivory);
+}
+
+.opening-floral-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.opening-inner-scrim {
+  position: relative;
+  z-index: 2;
+  margin: clamp(1.35rem, 4.5vw, 3rem);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 229, 0.92);
+  border: 1px solid rgba(185, 155, 112, 0.35);
+  text-align: center;
+}
+
+.opening-names-wrap {
+  margin-block: 0.9rem 0.6rem;
+}
+
+.opening-names {
+  font-size: clamp(2.65rem, 8.2vw, 4.3rem);
+  color: var(--color-forest);
+}
+
+.opening-amp {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  color: var(--color-rose);
+  margin: 0.1rem 0;
+}
+
+.opening-date {
+  font-size: clamp(1.12rem, 2.8vw, 1.4rem);
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.opening-tagline {
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+  margin: 0.55rem auto 1.65rem;
+  max-width: 350px;
+}
+
+/* ============================================
+   SECTION 02 — HERO
+   ============================================ */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 5.5rem;
+  padding-bottom: 3.5rem;
+  background-color: var(--color-ivory);
+  overflow: hidden;
+}
+
+.hero-media-layer {
+  position: absolute;
+  inset: -5% 0 0 0;
+  pointer-events: none;
+}
+
+.hero-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 229, 0.72) 0%,
+    rgba(244, 239, 229, 0.45) 55%,
+    rgba(244, 239, 229, 0.94) 100%
+  );
+}
+
+.hero-container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-editorial-panel {
+  width: min(700px, 100%);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4.5vw, 3rem);
+  border-radius: var(--radius-md);
+  background: rgba(244, 239, 229, 0.91);
+  border: 1px solid rgba(169, 154, 136, 0.45);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.hero-names-group {
+  margin-block: 0.85rem 1.15rem;
+}
+
+.hero-name {
+  font-size: clamp(3rem, 8.6vw, 5.25rem);
+  color: var(--color-forest);
+}
+
+.hero-amp {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  color: var(--color-rose);
+  margin: 0.05rem 0;
+}
+
+.hero-date-pill {
+  display: inline-block;
+  padding: 0.42rem 1.25rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(164, 170, 145, 0.6);
+  background: var(--color-ivory-soft);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.02rem, 2.2vw, 1.28rem);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--color-forest);
+}
+
+.hero-invited-by {
+  margin-bottom: 1.45rem;
+}
+
+.hero-invited-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.hero-hosts-name {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  color: var(--color-forest);
+  margin-top: 0.2rem;
+}
+
+/* Countdown */
+.countdown-wrap {
+  margin-top: 0.4rem;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 106px));
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 0.95rem);
+  margin-top: 0.85rem;
+}
+
+.countdown-box {
+  padding: 0.82rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory-soft);
+  border: 1px solid rgba(169, 154, 136, 0.38);
+}
+
+.countdown-value {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.65rem, 4.2vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  margin-top: 0.3rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.hero-scroll-cue {
+  margin-top: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border: none;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+/* ============================================
+   SECTION 03 — SACRED BLESSING & INVITATION
+   ============================================ */
+.blessing-section {
+  background-color: var(--color-ivory);
+}
+
+.blessing-stationery-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(169, 154, 136, 0.4);
+  box-shadow: var(--shadow-card);
+  background: var(--color-ivory);
+}
+
+.blessing-floral-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blessing-paper-inner {
+  position: relative;
+  z-index: 2;
+  margin: clamp(1.4rem, 5vw, 3.25rem);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4.5vw, 3rem);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 229, 0.93);
+  border: 1px solid rgba(185, 155, 112, 0.34);
+  text-align: center;
+}
+
+.blessing-invocation {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.5vw, 1.45rem);
+  color: var(--color-rose);
+  margin: 0.9rem 0 0.45rem;
+}
+
+.blessing-grace {
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin: 0.35rem 0;
+}
+
+.blessing-gurus {
+  font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+  color: var(--color-text);
+  max-width: 600px;
+  margin: 0.4rem auto 0;
+  line-height: 1.45;
+}
+
+.blessing-hosts {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.55rem, 3.3vw, 2.15rem);
+  font-weight: 600;
+  color: var(--color-forest);
+  margin: 0.25rem 0 0.35rem;
+}
+
+.blessing-invite-line {
+  font-size: clamp(1.08rem, 2.3vw, 1.35rem);
+  color: var(--color-text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.blessing-address {
+  font-size: 0.84rem;
+  color: var(--color-taupe);
+  margin: 0;
+}
+
+/* ============================================
+   SECTION 04 — OUR CELEBRATIONS HORIZONTAL CAROUSEL
+   ============================================ */
+.events-section {
+  background-color: var(--color-parchment);
+  overflow-x: clip;
+}
+
+.carousel-shell {
+  position: relative;
+  outline: none;
+}
+
+.carousel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.carousel-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.carousel-counter-current {
+  font-family: var(--font-editorial);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-forest);
+  line-height: 1;
+}
+
+.carousel-counter-sep,
+.carousel-counter-total {
+  font-family: var(--font-editorial);
+  font-size: 1.05rem;
+  color: var(--color-text-secondary);
+}
+
+.carousel-counter-title {
+  margin-left: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+.carousel-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.carousel-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(38, 59, 54, 0.32);
+  background: var(--color-ivory-soft);
+  color: var(--color-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.carousel-arrow-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--color-ivory);
+  border-color: var(--color-forest);
+}
+
+.carousel-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Horizontal Scroll-Snap Track */
+.carousel-track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.9rem, 2.5vw, 2rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: 6%;
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+/* Individual Celebration Slide */
+.celebration-slide {
+  flex: 0 0 88%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(169, 154, 136, 0.42);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Mehndi: Pale Sage, Muted Green, Warm Ivory & Dusty Rose */
+.celebration-slide--mehndi {
+  background-color: #eef0ea;
+  border-color: rgba(164, 170, 145, 0.55);
+}
+
+/* Manglik: Warm Parchment, Muted Terracotta & Soft Olive */
+.celebration-slide--manglik {
+  background-color: #f3ece2;
+  border-color: rgba(169, 154, 136, 0.5);
+}
+
+/* Haldi: Champagne Ivory, Natural Warm Beige & Muted Saffron */
+.celebration-slide--haldi {
+  background-color: #f5ecdc;
+  border-color: rgba(185, 155, 112, 0.48);
+}
+
+/* Wedding: Midnight Navy, Warm Ivory, Muted Dusty Rose & Sparing Antique Brass */
+.celebration-slide--wedding {
+  background-color: var(--color-navy);
+  border-color: rgba(185, 155, 112, 0.42);
+  color: var(--color-text-light);
+  box-shadow: var(--shadow-deep);
+}
+
+.slide-media {
+  position: relative;
+  height: clamp(200px, 32vw, 330px);
+  overflow: hidden;
+}
+
+.slide-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.celebration-slide.is-active:hover .slide-media-img {
+  transform: scale(1.025);
+}
+
+.slide-media-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.slide-media-scrim--mehndi {
+  background: linear-gradient(180deg, rgba(38, 59, 54, 0.08) 0%, rgba(238, 240, 234, 0.18) 65%, #eef0ea 100%);
+}
+
+.slide-media-scrim--manglik {
+  background: linear-gradient(180deg, rgba(52, 51, 47, 0.08) 0%, rgba(243, 236, 226, 0.18) 65%, #f3ece2 100%);
+}
+
+.slide-media-scrim--haldi {
+  background: linear-gradient(180deg, rgba(52, 51, 47, 0.08) 0%, rgba(245, 236, 220, 0.18) 65%, #f5ecdc 100%);
+}
+
+.slide-media-scrim--wedding {
+  background: linear-gradient(180deg, rgba(41, 53, 79, 0.12) 0%, rgba(41, 53, 79, 0.38) 65%, var(--color-navy) 100%);
+}
+
+.slide-number-corner {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  background: rgba(38, 59, 54, 0.86);
+  color: var(--color-ivory);
+  border: 1px solid rgba(244, 239, 229, 0.28);
+}
+
+.celebration-slide--wedding .slide-number-corner {
+  background: rgba(41, 53, 79, 0.9);
+  border-color: rgba(185, 155, 112, 0.42);
+}
+
+.slide-date-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0 0 0.25rem;
+}
+
+.celebration-slide--wedding .slide-date-label {
+  color: var(--color-brass);
+}
+
+.slide-mobile-summary {
+  display: none;
+}
+
+.slide-mobile-time {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-forest);
+  margin: 0;
+}
+
+.celebration-slide--manglik .slide-mobile-time {
+  color: var(--color-terracotta);
+}
+
+.celebration-slide--wedding .slide-mobile-time {
+  color: var(--color-ivory);
+}
+
+.slide-mobile-venue {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.celebration-slide--wedding .slide-mobile-venue {
+  color: var(--color-text-light-muted);
+}
+
+.slide-content {
+  padding: clamp(1.25rem, 3.5vw, 2.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  flex: 1;
+}
+
+.slide-header {
+  text-align: center;
+}
+
+.slide-invocation {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-terracotta);
+  margin: 0 0 0.25rem;
+}
+
+.celebration-slide--wedding .slide-invocation {
+  color: var(--color-rose);
+}
+
+.slide-title {
+  font-size: clamp(1.85rem, 4.4vw, 2.65rem);
+  color: var(--color-forest);
+}
+
+.celebration-slide--manglik .slide-title {
+  color: var(--color-text);
+}
+
+.celebration-slide--wedding .slide-title {
+  color: var(--color-ivory);
+}
+
+.slide-invite-line {
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.celebration-slide--wedding .slide-invite-line {
+  color: var(--color-text-light-muted);
+}
+
+.slide-honoree {
+  font-size: clamp(1.9rem, 4.6vw, 2.65rem);
+  color: var(--color-forest);
+  margin-top: 0.35rem;
+}
+
+.celebration-slide--manglik .slide-honoree {
+  color: var(--color-terracotta);
+}
+
+.celebration-slide--haldi .slide-honoree {
+  color: var(--color-text);
+}
+
+.celebration-slide--wedding .slide-honoree {
+  color: var(--color-ivory);
+}
+
+.slide-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.slide-info-box {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgba(249, 246, 239, 0.78);
+  border: 1px solid rgba(169, 154, 136, 0.32);
+}
+
+.celebration-slide--wedding .slide-info-box {
+  background: rgba(32, 42, 64, 0.65);
+  border-color: rgba(185, 155, 112, 0.28);
+}
+
+.slide-info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin-bottom: 0.55rem;
+}
+
+.slide-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.slide-schedule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.89rem;
+}
+
+.slide-schedule-name {
+  font-family: var(--font-editorial);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.celebration-slide--wedding .slide-schedule-name {
+  color: var(--color-ivory);
+}
+
+.slide-schedule-time {
+  font-weight: 500;
+  color: var(--color-forest);
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.celebration-slide--manglik .slide-schedule-time {
+  color: var(--color-terracotta);
+}
+
+.celebration-slide--wedding .slide-schedule-time {
+  color: var(--color-text-light-muted);
+}
+
+.slide-venue-name {
+  font-family: var(--font-editorial);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.celebration-slide--wedding .slide-venue-name {
+  color: var(--color-ivory);
+}
+
+.slide-venue-city {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  margin: 0.2rem 0 0;
+}
+
+.celebration-slide--wedding .slide-venue-city {
+  color: var(--color-text-light-muted);
+}
+
+.slide-ceremonies-summary,
+.slide-note-text {
+  font-size: 0.83rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin: 0.5rem 0 0;
+}
+
+.slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* Carousel Footer (Dots + Hint) */
+.carousel-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(38, 59, 54, 0.24);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.carousel-dot.is-active {
+  width: 28px;
+  background: var(--color-forest);
+}
+
+.carousel-swipe-hint {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ============================================
+   EVENT DETAILS MODAL
+   ============================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(38, 59, 54, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.modal-sheet {
+  width: min(720px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-ivory);
+  color: var(--color-text);
+  border: 1px solid rgba(169, 154, 136, 0.45);
+  box-shadow: var(--shadow-deep);
+}
+
+.modal-sheet--navy {
+  background: var(--color-navy);
+  color: var(--color-ivory);
+  border-color: rgba(185, 155, 112, 0.4);
+}
+
+.modal-art-header {
+  position: relative;
+  height: clamp(170px, 28vw, 240px);
+}
+
+.modal-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(38, 59, 54, 0.1) 0%, var(--color-ivory) 100%);
+}
+
+.modal-art-scrim--navy {
+  background: linear-gradient(180deg, rgba(41, 53, 79, 0.15) 0%, var(--color-navy) 100%);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(244, 239, 229, 0.45);
+  background: rgba(38, 59, 54, 0.86);
+  color: var(--color-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(1.75rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.modal-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.modal-sheet--navy .modal-date {
+  color: var(--color-text-light-muted);
+}
+
+.modal-invocation {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--color-rose);
+  margin: 0.25rem 0;
+}
+
+.modal-grace {
+  font-size: 0.9rem;
+  color: var(--color-text-light-muted);
+  margin: 0.45rem auto 0.75rem;
+  max-width: 560px;
+}
+
+.modal-title {
+  font-size: clamp(1.95rem, 4.4vw, 2.75rem);
+  color: var(--color-forest);
+}
+
+.modal-sheet--navy .modal-title {
+  color: var(--color-ivory);
+}
+
+.modal-invite-lead {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-invite-sub {
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+  margin: 0.2rem 0 0.45rem;
+}
+
+.modal-sheet--navy .modal-invite-sub {
+  color: var(--color-text-light-muted);
+}
+
+.modal-honoree {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  color: var(--color-forest);
+}
+
+.modal-sheet--navy .modal-honoree {
+  color: var(--color-ivory);
+}
+
+.modal-lineage-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1.15rem;
+}
+
+.modal-origin {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-light-muted);
+  margin: 0.15rem 0;
+}
+
+.modal-lineage {
+  font-family: var(--font-editorial);
+  font-size: 1rem;
+  margin: 0.25rem 0 0;
+}
+
+.modal-with {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  color: var(--color-rose);
+  font-size: 1.35rem;
+}
+
+.modal-block {
+  margin-top: 1rem;
+}
+
+.modal-block-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin: 0 0 0.45rem;
+}
+
+.modal-ceremony-line {
+  font-family: var(--font-editorial);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-forest);
+  margin: 0.15rem 0;
+}
+
+.modal-description {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  margin: 0.85rem auto 0;
+  max-width: 520px;
+}
+
+.modal-panels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  text-align: left;
+  margin-top: 1.4rem;
+}
+
+.modal-panel {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory-soft);
+  border: 1px solid rgba(169, 154, 136, 0.34);
+}
+
+.modal-sheet--navy .modal-panel {
+  background: var(--color-navy-deep);
+  border-color: rgba(185, 155, 112, 0.28);
+}
+
+.modal-timings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.modal-timing-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-timing-label {
+  font-family: var(--font-editorial);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.modal-timing-time {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.modal-sheet--navy .modal-timing-time {
+  color: var(--color-text-light-muted);
+}
+
+.modal-timing-note {
+  font-size: 0.83rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.modal-sheet--navy .modal-timing-note {
+  color: var(--color-text-light-muted);
+}
+
+.modal-evening {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(169, 154, 136, 0.3);
+}
+
+.modal-venue-name {
+  font-family: var(--font-editorial);
+  font-size: 1.22rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.modal-venue-address {
+  font-style: normal;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.modal-sheet--navy .modal-venue-address {
+  color: var(--color-text-light-muted);
+}
+
+.modal-hosts {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(169, 154, 136, 0.3);
+}
+
+.modal-host-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.87rem;
+  margin-top: 0.35rem;
+}
+
+.modal-host-icons {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.modal-host-icons a {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(169, 154, 136, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-blessings {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.modal-blessings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.35rem 1rem;
+  font-family: var(--font-editorial);
+  font-size: 1.03rem;
+}
+
+.modal-siblings {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(169, 154, 136, 0.3);
+}
+
+.modal-siblings-heading {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  color: var(--color-forest);
+  margin: 0 0 0.25rem;
+}
+
+.modal-siblings-list {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.modal-closing {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 1.25rem auto 0.35rem;
+  max-width: 520px;
+}
+
+.modal-gift-note {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--color-text-secondary);
+  margin: 1rem 0 0;
+}
+
+.modal-sheet--navy .modal-gift-note {
+  color: var(--color-rose);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+/* ============================================
+   WEDDING DETAILS — MIDNIGHT NAVY EDITORIAL SECTION
+   ============================================ */
+.wedding-editorial-section {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  background-color: var(--color-navy);
+  color: var(--color-text-light);
+  overflow: hidden;
+}
+
+.wedding-media-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wedding-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.wedding-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(41, 53, 79, 0.78) 0%,
+    rgba(41, 53, 79, 0.62) 50%,
+    rgba(41, 53, 79, 0.88) 100%
+  );
+}
+
+.wedding-editorial-container {
+  position: relative;
+  z-index: 2;
+}
+
+.wedding-editorial-card {
+  width: min(880px, 100%);
+  margin-inline: auto;
+  padding: clamp(2rem, 5.5vw, 3.75rem) clamp(1.25rem, 4.5vw, 3.25rem);
+  border-radius: var(--radius-md);
+  background: rgba(41, 53, 79, 0.88);
+  border: 1px solid rgba(185, 155, 112, 0.36);
+  box-shadow: var(--shadow-deep);
+  text-align: center;
+}
+
+.wedding-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(185, 155, 112, 0.42);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin-bottom: 1rem;
+}
+
+.wedding-invocation {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2.4vw, 1.35rem);
+  color: var(--color-rose);
+  margin: 0 0 0.35rem;
+}
+
+.wedding-grace {
+  font-size: 0.9rem;
+  color: var(--color-text-light-muted);
+  max-width: 600px;
+  margin: 0 auto 1.2rem;
+}
+
+.wedding-title {
+  font-size: clamp(2.3rem, 5.4vw, 3.6rem);
+  color: var(--color-ivory);
+}
+
+.wedding-date-sub {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+  letter-spacing: 0.08em;
+  color: var(--color-text-light-muted);
+  margin: 0.4rem 0 0;
+}
+
+.wedding-invite-lead {
+  font-family: var(--font-editorial);
+  font-size: 1.32rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.wedding-invite-text {
+  font-size: 0.93rem;
+  color: var(--color-text-light-muted);
+  margin: 0.2rem 0 0;
+}
+
+.wedding-couple-lineage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  margin-block: 1.75rem;
+}
+
+.wedding-person-name {
+  font-size: clamp(2.45rem, 6.2vw, 3.85rem);
+  color: var(--color-ivory);
+}
+
+.wedding-origin {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-light-muted);
+  margin: 0.2rem 0;
+}
+
+.wedding-lineage-text {
+  font-family: var(--font-editorial);
+  font-size: 1.03rem;
+  margin: 0.35rem 0 0;
+}
+
+.wedding-with-word {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--color-rose);
+}
+
+.wedding-panels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  text-align: left;
+  margin-top: 1.5rem;
+}
+
+.wedding-dark-panel {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-navy-deep);
+  border: 1px solid rgba(185, 155, 112, 0.28);
+}
+
+.wedding-panel-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin: 0 0 0.75rem;
+}
+
+.wedding-timings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wedding-timing-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.wedding-timing-label {
+  font-family: var(--font-editorial);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.wedding-timing-time {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--color-text-light-muted);
+}
+
+.wedding-timing-note {
+  font-size: 0.83rem;
+  font-style: italic;
+  color: var(--color-taupe);
+}
+
+.wedding-venue-name {
+  font-size: 1.35rem;
+  color: var(--color-ivory);
+  margin-bottom: 0.3rem;
+}
+
+.wedding-venue-address {
+  font-size: 0.92rem;
+  color: var(--color-text-light-muted);
+  margin: 0 0 0.9rem;
+}
+
+.wedding-hosts-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(244, 239, 229, 0.16);
+}
+
+.wedding-host-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  color: var(--color-ivory);
+}
+
+.wedding-closing-note {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.3vw, 1.32rem);
+  margin: 1.75rem auto 0.35rem;
+  max-width: 540px;
+}
+
+.wedding-gift-note {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--color-rose);
+  margin: 0 0 1.4rem;
+}
+
+/* ============================================
+   VENUE SECTION
+   ============================================ */
+.venues-section {
+  background-color: var(--color-ivory);
+}
+
+.venues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.venue-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-ivory-soft);
+  border: 1px solid rgba(169, 154, 136, 0.38);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.venue-card:hover {
+  transform: translateY(-3px);
+}
+
+.venue-card--royal {
+  background: var(--color-navy);
+  color: var(--color-ivory);
+  border-color: rgba(185, 155, 112, 0.38);
+}
+
+.venue-media {
+  position: relative;
+  height: 195px;
+  overflow: hidden;
+}
+
+.venue-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venue-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(38, 59, 54, 0.08) 0%, rgba(249, 246, 239, 0.86) 100%);
+}
+
+.venue-media-scrim--royal {
+  background: linear-gradient(180deg, rgba(41, 53, 79, 0.12) 0%, var(--color-navy) 100%);
+}
+
+.venue-date-pill {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(38, 59, 54, 0.88);
+  color: var(--color-ivory);
+}
+
+.venue-card--royal .venue-date-pill {
+  background: rgba(41, 53, 79, 0.9);
+  border: 1px solid rgba(185, 155, 112, 0.4);
+}
+
+.venue-body {
+  padding: 1.25rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.venue-name {
+  font-size: 1.52rem;
+  color: var(--color-forest);
+  margin-bottom: 0.35rem;
+}
+
+.venue-card--royal .venue-name {
+  color: var(--color-ivory);
+}
+
+.venue-events-label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-rose);
+  margin: 0 0 0.6rem;
+}
+
+.venue-card--royal .venue-events-label {
+  color: var(--color-brass);
+}
+
+.venue-address {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.venue-card--royal .venue-address {
+  color: var(--color-text-light-muted);
+}
+
+/* ============================================
+   CONTACT & FOOTER (DEEP FOREST + WARM IVORY)
+   ============================================ */
+.contact-section {
+  position: relative;
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  overflow: hidden;
+}
+
+.contact-floral-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.contact-floral-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-section .section-title {
+  color: var(--color-ivory);
+}
+
+.contact-home-address {
+  font-size: 0.91rem;
+  color: var(--color-text-light-muted);
+  margin: 0.35rem 0 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-card {
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-forest-deep);
+  border: 1px solid rgba(185, 155, 112, 0.3);
+  text-align: center;
+}
+
+.contact-host-name {
+  font-size: 1.85rem;
+  color: var(--color-ivory);
+  margin-top: 0.35rem;
+}
+
+.contact-phone-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--color-text-light-muted);
+  margin: 0.3rem 0 0;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+}
+
+.site-footer {
+  background-color: var(--color-forest-deep);
+  color: var(--color-text-light-muted);
+  padding: 3rem 1.25rem;
+  text-align: center;
+  border-top: 1px solid rgba(185, 155, 112, 0.25);
+}
+
+.footer-invocation {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-brass);
+  margin: 0;
+}
+
+.footer-names {
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  color: var(--color-ivory);
+  margin-top: 0.65rem;
+}
+
+.footer-date {
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  margin: 0 0 0.45rem;
+}
+
+.footer-note {
+  font-size: 0.83rem;
+  margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS (DESKTOP -> 320px)
+   ============================================ */
+@media (min-width: 768px) {
+  .carousel-track {
+    padding-inline: max(6%, calc((100% - 880px) / 2));
+  }
+
+  .celebration-slide {
+    flex: 0 0 min(880px, 78%);
+  }
+}
+
+@media (max-width: 960px) {
+  .venues-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .navbar-pill {
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .wedding-couple-lineage,
+  .modal-lineage-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .wedding-panels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  .section-pad {
+    padding-block: 2.75rem;
+  }
+
+  .section-heading-block {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 6.5vw, 2.15rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .brass-rule {
+    margin: 0.75rem auto;
+  }
+
+  /* Slimmer Mobile Navbar */
+  .navbar-wrap {
+    top: 0.6rem;
+    padding-inline: 0.75rem;
+  }
+
+  .navbar-pill {
+    padding: 0.4rem 0.65rem 0.4rem 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  /* Compact Hero */
+  .hero-section {
+    min-height: auto;
+    padding-top: 4.85rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-editorial-panel {
+    padding: 1.5rem 1.05rem;
+  }
+
+  .hero-names-group {
+    margin-block: 0.55rem 0.75rem;
+  }
+
+  .hero-name {
+    font-size: clamp(2.35rem, 9.2vw, 3.1rem);
+  }
+
+  .hero-amp {
+    font-size: 1.15rem;
+  }
+
+  .hero-date-pill {
+    font-size: 0.92rem;
+    padding: 0.34rem 1rem;
+  }
+
+  .hero-invited-by {
+    margin-bottom: 1rem;
+  }
+
+  .hero-hosts-name {
+    font-size: 1.25rem;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+  }
+
+  .countdown-box {
+    padding: 0.58rem 0.25rem;
+  }
+
+  .countdown-value {
+    font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+  }
+
+  .countdown-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-scroll-cue {
+    margin-top: 1.1rem;
+    font-size: 0.68rem;
+  }
+
+  /* Compact Opening */
+  .opening-inner-scrim {
+    margin: 0.85rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .opening-names {
+    font-size: clamp(2.25rem, 8.5vw, 2.9rem);
+  }
+
+  .opening-tagline {
+    font-size: 0.88rem;
+    margin: 0.45rem auto 1.25rem;
+  }
+
+  /* Compact Invitation */
+  .blessing-paper-inner {
+    margin: 0.75rem;
+    padding: 1.45rem 1rem;
+  }
+
+  .blessing-invocation {
+    font-size: 1.08rem;
+    margin: 0.6rem 0 0.3rem;
+  }
+
+  .blessing-grace {
+    font-size: 0.82rem;
+  }
+
+  .blessing-gurus {
+    font-size: 1.15rem;
+  }
+
+  .blessing-hosts {
+    font-size: 1.42rem;
+  }
+
+  .blessing-invite-line {
+    font-size: 1.02rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .blessing-address {
+    font-size: 0.78rem;
+  }
+
+  /* Compact Celebration Carousel Slides */
+  .carousel-topbar {
+    margin-bottom: 0.85rem;
+  }
+
+  .carousel-counter-current {
+    font-size: 1.35rem;
+  }
+
+  .carousel-counter-title {
+    font-size: 0.7rem;
+  }
+
+  .carousel-arrows {
+    display: none;
+  }
+
+  .slide-desktop-only {
+    display: none !important;
+  }
+
+  .slide-mobile-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .slide-media {
+    height: 148px;
+  }
+
+  .slide-content {
+    padding: 1rem 1.1rem 1.2rem;
+    gap: 0.75rem;
+  }
+
+  .slide-date-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .slide-title {
+    font-size: clamp(1.5rem, 6vw, 1.75rem);
+  }
+
+  .slide-rule {
+    width: 40px;
+    margin: 0.45rem auto 0;
+  }
+
+  .slide-mobile-time {
+    font-size: 0.88rem;
+  }
+
+  .slide-mobile-venue {
+    font-size: 0.83rem;
+  }
+
+  .slide-actions {
+    padding-top: 0.1rem;
+  }
+
+  .slide-details-btn {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.72rem;
+  }
+
+  .carousel-footer {
+    margin-top: 0.9rem;
+    gap: 0.4rem;
+  }
+
+  /* Compact Wedding Details Section */
+  .wedding-editorial-section {
+    padding-block: 2.75rem;
+  }
+
+  .wedding-editorial-card {
+    padding: 1.5rem 1.05rem;
+  }
+
+  .wedding-badge-row {
+    font-size: 0.64rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .wedding-title {
+    font-size: 1.9rem;
+  }
+
+  .wedding-date-sub {
+    font-size: 1rem;
+  }
+
+  .wedding-couple-lineage {
+    gap: 0.55rem;
+    margin-block: 1rem;
+  }
+
+  .wedding-person-name {
+    font-size: 2.15rem;
+  }
+
+  .wedding-lineage-text {
+    font-size: 0.92rem;
+  }
+
+  .wedding-panels-grid {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .wedding-dark-panel {
+    padding: 0.95rem 1rem;
+  }
+
+  .wedding-closing-note {
+    font-size: 1rem;
+    margin-top: 1.15rem;
+  }
+
+  .wedding-gift-note {
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Compact Venues */
+  .venues-grid {
+    gap: 1rem;
+  }
+
+  .venue-media {
+    height: 132px;
+  }
+
+  .venue-body {
+    padding: 1rem 1.1rem 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .venue-name {
+    font-size: 1.32rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .venue-events-label {
+    font-size: 0.82rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .venue-address {
+    font-size: 0.84rem;
+  }
+
+  /* Compact Contact & Footer */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  .contact-card {
+    padding: 1.35rem 1rem;
+  }
+
+  .contact-host-name {
+    font-size: 1.55rem;
+  }
+
+  .contact-phone-text {
+    font-size: 0.96rem;
+  }
+
+  .contact-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .contact-actions .btn-ivory-solid,
+  .contact-actions .btn-ivory-outline {
+    padding: 0.68rem 0.75rem;
+    font-size: 0.7rem;
+    min-height: 42px;
+  }
+
+  .site-footer {
+    padding: 2rem 1rem;
+  }
+
+  .footer-names {
+    font-size: 2.05rem;
+  }
+
+  /* Compact Event Details Modal on Mobile */
+  .modal-art-header {
+    height: 135px;
+  }
+
+  .modal-body {
+    padding: 0 1rem 1.35rem;
+  }
+
+  .modal-title {
+    font-size: 1.65rem;
+  }
+
+  .modal-honoree {
+    font-size: 1.85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .contact-actions .btn-ivory-solid,
+  .contact-actions .btn-ivory-outline {
+    padding: 0.62rem 0.45rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+}
